@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#12141a">
+    <title>Workout-Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%236366f1%22>W</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Workout-Tracker</h1>
+        <button type="button" class="btn" id="export-btn">Export</button>
+    </header>
+
+    <main class="layout">
+        <!-- Spalte 1: Sessions -->
+        <section class="panel">
+            <h2 class="panel__title">Sessions</h2>
+            <form id="session-form" class="form-row">
+                <select id="type-select" aria-label="Session-Typ">
+                    <option value="push">Push</option>
+                    <option value="pull">Pull</option>
+                    <option value="legs">Legs</option>
+                    <option value="arms">Arms</option>
+                </select>
+                <button type="submit" class="btn btn--primary">+ Session</button>
+            </form>
+            <ul id="session-list" class="item-list"></ul>
+            <p id="session-empty" class="empty-state" hidden>
+                Noch keine Sessions, leg oben deine erste an.
+            </p>
+        </section>
+
+        <!-- Spalte 2: Übungen -->
+        <section class="panel">
+            <h2 class="panel__title" id="exercise-title">Übungen</h2>
+            <div id="exercise-content" hidden>
+                <form id="exercise-form" class="form-row">
+                    <input id="exercise-input" type="text" list="exercise-names"
+                        placeholder="z. B. Bankdrücken" autocomplete="off" required>
+                    <datalist id="exercise-names"></datalist>
+                    <button type="submit" class="btn btn--primary">+ Übung</button>
+                </form>
+                <ul id="exercise-list" class="item-list"></ul>
+                <p id="exercise-empty" class="empty-state" hidden>
+                    Noch keine Übungen, trag oben die erste ein.
+                </p>
+            </div>
+            <p id="exercise-placeholder" class="empty-state">
+                Wähle eine Session aus, um Übungen einzutragen.
+            </p>
+        </section>
+
+        <!-- Spalte 3: Sätze -->
+        <section class="panel">
+            <h2 class="panel__title" id="set-title">Sätze</h2>
+            <div id="set-content" hidden>
+                <form id="set-form" class="form-row">
+                    <input id="weight-input" type="number" inputmode="decimal"
+                        min="0" step="any" placeholder="kg" aria-label="Gewicht in kg" required>
+                    <input id="reps-input" type="number" inputmode="numeric"
+                        min="1" step="1" placeholder="Wdh." aria-label="Wiederholungen" required>
+                    <button type="submit" class="btn btn--primary">+ Satz</button>
+                </form>
+                <p id="last-set-hint" class="hint" hidden></p>
+                <ul id="set-list" class="item-list"></ul>
+                <p id="set-empty" class="empty-state" hidden>
+                    Noch keine Sätze, Gewicht und Wiederholungen eintragen.
+                </p>
+            </div>
+            <p id="set-placeholder" class="empty-state">
+                Wähle eine Übung aus, um Sätze einzutragen.
+            </p>
+        </section>
+    </main>
+
+    <!-- Satzpausen-Timer (sticky unten) -->
+    <footer class="timer" id="timer">
+        <div class="timer__clock">
+            <svg class="timer__ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="timer__ring-track" cx="60" cy="60" r="54"></circle>
+                <circle class="timer__ring-progress" id="timer-ring" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <span class="timer__display" id="timer-display">1:30</span>
+        </div>
+        <div class="timer__controls">
+            <span class="timer__label" id="timer-label">Satzpause</span>
+            <div class="timer__buttons">
+                <button type="button" class="btn btn--small" data-duration="90">90s</button>
+                <button type="button" class="btn btn--small" data-duration="120">120s</button>
+                <button type="button" class="btn btn--small" data-duration="180">180s</button>
+                <button type="button" class="btn btn--small" data-action="stop-timer">Stopp</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lösch-Bestätigung -->
+    <dialog id="confirm-dialog">
+        <form method="dialog">
+            <p id="confirm-text"></p>
+            <div class="dialog__actions">
+                <button value="cancel" class="btn">Abbrechen</button>
+                <button value="confirm" class="btn btn--danger">Löschen</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

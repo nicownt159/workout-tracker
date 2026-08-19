@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Workout-Tracker: Dark Theme, Mobile-first
+   ========================================================================== */
+
+/* Farbpalette entspricht dem gemeinsamen Template (quiz-app/style.css),
+   damit alle Projekte dieselben Farben nutzen */
+:root {
+    --bg: #12141a;
+    --surface: #1c1f27;
+    --surface-2: #262a35;      /* entspricht --surface-hover im Template */
+    --border: #333845;
+    --text: #e8eaf0;
+    --text-muted: #9aa1b0;
+    --accent: #6366f1;
+    --accent-hover: #4f52e0;
+    --accent-text: #ffffff;    /* Textfarbe auf Akzent-Hintergrund */
+    --danger: #dc2f3f;
+    --danger-hover: #b92534;
+    --success: #1fa055;
+    --radius: 12px;
+    --timer-height: 108px;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Sicherheitsnetz: hidden gewinnt auch gegen display:flex etc. */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+    /* Platz für den fixierten Timer-Footer + iPhone-Home-Indicator */
+    padding-bottom: calc(var(--timer-height) + env(safe-area-inset-bottom));
+}
+
+/* --- Header --------------------------------------------------------------- */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+}
+
+/* --- Layout: mobil gestapelt, ab 900px drei Spalten ------------------------ */
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 16px 16px;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+    .layout {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: start;
+    }
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.panel__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#exercise-content,
+#set-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* --- Formulare ------------------------------------------------------------ */
+
+.form-row {
+    display: flex;
+    gap: 8px;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px; /* < 16px löst auf iOS Auto-Zoom aus */
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+
+.btn {
+    min-height: 44px; /* touch-freundlich */
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.btn--danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.btn--small {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn.is-active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.icon-btn {
+    flex-shrink: 0;
+    width: 44px;
+    min-height: 44px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.icon-btn:hover,
+.icon-btn:active {
+    color: var(--danger);
+}
+
+/* --- Listen --------------------------------------------------------------- */
+
+.item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    align-items: stretch;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.item.is-selected {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+}
+
+.item__select {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.item__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.item__meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.empty-state {
+    margin: 0;
+    padding: 20px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* --- Timer (fixierter Footer) ---------------------------------------------- */
+
+.timer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgb(28 31 39 / 0.92); /* --surface mit Transparenz */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+}
+
+@media (min-width: 900px) {
+    .timer {
+        justify-content: center;
+        gap: 32px;
+    }
+}
+
+.timer__clock {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+}
+
+.timer__ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* Ring startet oben statt rechts */
+}
+
+.timer__ring-track,
+.timer__ring-progress {
+    fill: none;
+    stroke-width: 9;
+}
+
+.timer__ring-track {
+    stroke: var(--border);
+}
+
+.timer__ring-progress {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear;
+}
+
+.timer__display {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums; /* Ziffern gleich breit → kein Zappeln */
+}
+
+.timer__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.timer__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.timer__buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Timer abgelaufen: roter Alarm-Zustand bis zum nächsten Klick */
+
+.timer--done {
+    border-top-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 14%, var(--bg));
+}
+
+.timer--done .timer__display,
+.timer--done .timer__label {
+    color: var(--danger);
+}
+
+.timer--done .timer__ring-progress {
+    stroke: var(--danger);
+}
+
+.timer--done .timer__clock {
+    animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+    50% {
+        transform: scale(1.07);
+        opacity: 0.75;
+    }
+}
+
+/* --- Dialog (Lösch-Bestätigung) -------------------------------------------- */
+
+dialog {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    width: min(360px, 90vw);
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}
+
+dialog p {
+    margin: 0 0 16px;
+}
+
+.dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
